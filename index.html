@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rifa Solidária - FSY (R$10)</title>
+  <meta name="description" content="Rifa Solidária - Prêmio R$500 • Escolha seus números e pague por PIX" />
+  <style>
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; background:#f9fafb; color:#111;}
+    .wrap{max-width:1100px;margin:28px auto;padding:20px;}
+    .card{background:white;border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,0.06); padding:18px;}
+    h1{margin:0;font-size:24px;color:#6d28d9;text-align:center}
+    h2{font-size:18px;color:#374151;text-align:center;margin-top:6px}
+    .numbers-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:12px}
+    .num{padding:10px;border-radius:8px;border:1px solid #e5e7eb;background:white; text-align:center; cursor:pointer; font-weight:600}
+    .num.selected{background:#6d28d9;color:white}
+    .controls{display:flex;gap:12px;margin-top:12px}
+    input{padding:8px;border:1px solid #d1d5db;border-radius:8px;width:100%}
+    .price-box{margin-top:16px;padding:10px;background:#d1fae5;border:1px solid #10b981;color:#065f46;font-weight:600;border-radius:8px;display:inline-block}
+    .whatsapp{display:inline-block;margin-top:14px;padding:10px 14px;background:#25D366;color:white;font-weight:700;border-radius:8px;text-decoration:none}
+    footer{margin-top:20px;font-size:12px;color:#6b7280;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>✨ Participe da Rifa Solidária e concorra a R$500! ✨</h1>
+      <h2>Organizador: Kauam Gabriel Martins 2</h2>
+
+      <div class="numbers-grid" id="grid"></div>
+
+      <div class="controls">
+        <button onclick="clearSelection()">Limpar seleção</button>
+        <button onclick="showDetails()">Confirmar escolha</button>
+      </div>
+
+      <div style="margin-top:20px">
+        <label>Seu nome:</label>
+        <input id="buyerName" type="text" placeholder="Seu nome completo">
+        <label>Contato:</label>
+        <input id="buyerContact" type="text" placeholder="WhatsApp ou email">
+      </div>
+
+      <div id="detailsBox" style="margin-top:16px;display:none"></div>
+
+      <div class="price-box">💰 Valor: R$10,00 (cada número)</div>
+
+      <a class="whatsapp" href="https://wa.me/5545999658547" target="_blank">📲 Enviar comprovante no WhatsApp</a>
+
+      <footer>
+        Após pagar, envie o comprovante no WhatsApp para <strong>(45) 99965-8547</strong>.<br>
+        Site oficial: <a href="https://kauamgabrielmartins2.github.io/Rifa-fsy/" target="_blank">kauamgabrielmartins2.github.io/Rifa-fsy/</a>
+      </footer>
+    </div>
+  </div>
+
+<script>
+const NUMBERS = Array.from({length:100}, (_,i) => (i===99? "00": String(i+1).padStart(2,"0")));
+const grid = document.getElementById("grid");
+const detailsBox = document.getElementById("detailsBox");
+let selected = [];
+
+function renderGrid(){
+  grid.innerHTML = "";
+  NUMBERS.forEach(num=>{
+    const div = document.createElement("div");
+    div.className = "num";
+    div.textContent = num;
+    div.onclick = ()=> toggleSelect(num);
+    grid.appendChild(div);
+  });
+}
+function toggleSelect(num){
+  const idx = selected.indexOf(num);
+  if(idx>=0) selected.splice(idx,1); else selected.push(num);
+  updateUI();
+}
+function updateUI(){
+  Array.from(grid.children).forEach(div=>{
+    const n = div.textContent.trim();
+    if(selected.includes(n)) div.classList.add("selected");
+    else div.classList.remove("selected");
+  });
+}
+function clearSelection(){ selected=[]; updateUI(); detailsBox.style.display="none"; }
+
+function showDetails(){
+  if(selected.length===0){ alert("Selecione pelo menos um número."); return; }
+  const amount = selected.length*10;
+  detailsBox.style.display = "block";
+  detailsBox.innerHTML = `
+    <p><strong>Números escolhidos:</strong> ${selected.join(", ")}</p>
+    <p><strong>Total a pagar:</strong> R$${amount},00</p>
+  `;
+}
+
+renderGrid();
+</script>
+</body>
+</html>
